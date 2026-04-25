@@ -1,0 +1,372 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: #08120e;
+  color: #f8fafc;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  touch-action: none;
+}
+
+.file-warning {
+  display: none;
+  position: fixed;
+  left: 50%;
+  top: 24px;
+  width: min(560px, calc(100vw - 32px));
+  padding: 13px 14px;
+  border: 1px solid rgb(255 209 102 / 46%);
+  border-radius: 8px;
+  background: rgb(24 18 6 / 88%);
+  box-shadow: 0 14px 40px rgb(0 0 0 / 24%);
+  color: #fff8df;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.is-file-open .file-warning {
+  display: block;
+}
+
+.file-warning strong,
+.file-warning span {
+  display: block;
+}
+
+.file-warning strong {
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+
+.file-warning span {
+  color: #f1dfb5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hud {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  z-index: 5;
+}
+
+.hud-stat {
+  min-width: 88px;
+  padding: 9px 12px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 8px;
+  background: rgb(8 18 14 / 72%);
+  backdrop-filter: blur(12px);
+}
+
+.hud-stat span {
+  display: block;
+  color: #b7c9bd;
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.hud-stat strong {
+  display: block;
+  margin-top: 2px;
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.upgrade-panel {
+  position: fixed;
+  top: 104px;
+  left: 16px;
+  display: grid;
+  gap: 8px;
+  width: 156px;
+  z-index: 5;
+}
+
+.upgrade-panel button {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  background: rgb(8 18 14 / 72%);
+  color: #f8fafc;
+  text-align: left;
+  font-size: 13px;
+  backdrop-filter: blur(12px);
+}
+
+.upgrade-panel button.can-upgrade {
+  border-color: rgb(214 255 102 / 62%);
+  color: #d6ff66;
+}
+
+.boss-bar {
+  position: fixed;
+  top: 18px;
+  left: 50%;
+  display: none;
+  width: min(460px, calc(100vw - 32px));
+  transform: translateX(-50%);
+  z-index: 6;
+}
+
+.boss-bar.is-visible {
+  display: block;
+}
+
+.boss-bar span {
+  display: block;
+  margin-bottom: 6px;
+  color: #ffda66;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 70%);
+}
+
+.boss-bar div {
+  height: 14px;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 24%);
+  border-radius: 999px;
+  background: rgb(8 18 14 / 78%);
+}
+
+.boss-bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff3636, #ffda66);
+}
+
+.crosshair {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgb(255 255 255 / 72%);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.crosshair::before,
+.crosshair::after {
+  content: "";
+  position: absolute;
+  background: rgb(255 255 255 / 72%);
+}
+
+.crosshair::before {
+  left: 9px;
+  top: -9px;
+  width: 2px;
+  height: 38px;
+}
+
+.crosshair::after {
+  left: -9px;
+  top: 9px;
+  width: 38px;
+  height: 2px;
+}
+
+.status {
+  position: fixed;
+  left: 50%;
+  bottom: 8vh;
+  width: min(440px, calc(100vw - 32px));
+  padding: 18px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: 8px;
+  background: rgb(8 18 14 / 78%);
+  backdrop-filter: blur(16px);
+  transform: translateX(-50%);
+  z-index: 6;
+}
+
+.status.hidden {
+  display: none;
+}
+
+.status h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 6vw, 38px);
+  line-height: 1.05;
+  letter-spacing: 0;
+}
+
+.status p {
+  margin: 0 0 16px;
+  color: #d4e4d8;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+button {
+  min-height: 42px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #d6ff66;
+  color: #17210c;
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 15px;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.controls {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+  z-index: 7;
+}
+
+.is-playing .controls {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.move-pad {
+  display: grid;
+  grid-template-areas:
+    ". up ."
+    "left down right";
+  gap: 8px;
+  pointer-events: none;
+}
+
+.is-playing .move-pad {
+  pointer-events: auto;
+}
+
+.control-button,
+.fire-button {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  min-height: 54px;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 22%);
+  background: rgb(8 18 14 / 78%);
+  color: #f8fafc;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 28%);
+  backdrop-filter: blur(10px);
+  font-size: 17px;
+}
+
+.control-button.is-active,
+.fire-button:active {
+  background: #d6ff66;
+  color: #17210c;
+}
+
+.control-button.up {
+  grid-area: up;
+}
+
+.control-button.left {
+  grid-area: left;
+}
+
+.control-button.down {
+  grid-area: down;
+}
+
+.control-button.right {
+  grid-area: right;
+}
+
+.fire-button {
+  width: 78px;
+  height: 78px;
+  min-height: 78px;
+  border-radius: 50%;
+  background: #ff6b35;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.is-playing .fire-button {
+  pointer-events: auto;
+}
+
+@media (max-width: 620px) {
+  .hud {
+    left: 10px;
+    right: 10px;
+    top: 10px;
+  }
+
+  .hud-stat {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 9px;
+  }
+
+  .upgrade-panel {
+    top: auto;
+    left: 10px;
+    bottom: 118px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(250px, calc(100vw - 120px));
+  }
+
+  .upgrade-panel button {
+    font-size: 12px;
+  }
+
+  .controls {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .control-button {
+    width: 48px;
+    height: 48px;
+    min-height: 48px;
+  }
+
+  .fire-button {
+    width: 70px;
+    height: 70px;
+    min-height: 70px;
+  }
+}

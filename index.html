@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D 坦克打飛碟</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+    <script>
+      if (window.location.protocol === "file:") {
+        document.documentElement.classList.add("is-file-open");
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game" tabindex="0"></canvas>
+      <div class="file-warning">
+        <strong>請用本機伺服器開啟遊戲</strong>
+        <span>你現在是直接開 HTML 檔，Three.js 模組不會被正確載入。請在專案資料夾執行 npm run dev，然後開啟 Vite 顯示的網址。</span>
+      </div>
+      <div class="hud">
+        <div class="hud-stat">
+          <span>分數</span>
+          <strong id="score">0</strong>
+        </div>
+        <div class="hud-stat">
+          <span>生命</span>
+          <strong id="lives">3</strong>
+        </div>
+        <div class="hud-stat">
+          <span>波次</span>
+          <strong id="wave">1</strong>
+        </div>
+        <div class="hud-stat">
+          <span>位置</span>
+          <strong id="position">0, 0</strong>
+        </div>
+        <div class="hud-stat">
+          <span>升級點</span>
+          <strong id="upgradePoints">0</strong>
+        </div>
+      </div>
+      <div class="upgrade-panel" aria-label="升級系統">
+        <button type="button" data-upgrade="fireRate">射速 Lv.<span id="fireRateLevel">1</span></button>
+        <button type="button" data-upgrade="damage">傷害 Lv.<span id="damageLevel">1</span></button>
+        <button type="button" data-upgrade="speed">速度 Lv.<span id="speedLevel">1</span></button>
+        <button type="button" data-upgrade="life">生命 Lv.<span id="lifeLevel">1</span></button>
+      </div>
+      <div class="boss-bar" id="bossBar">
+        <span id="bossName">BOSS</span>
+        <div><i id="bossHealth"></i></div>
+      </div>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div class="status" id="status">
+        <h1>3D 坦克打飛碟</h1>
+        <p>WASD 或畫面方向鍵移動，滑鼠瞄準，點擊、空白鍵或 FIRE 開火。</p>
+        <button id="startButton" type="button">開始作戰</button>
+      </div>
+      <div class="controls" aria-label="遊戲控制">
+        <div class="move-pad">
+          <button class="control-button up" type="button" data-key="KeyW" aria-label="向前">W</button>
+          <button class="control-button left" type="button" data-key="KeyA" aria-label="向左">A</button>
+          <button class="control-button down" type="button" data-key="KeyS" aria-label="向後">S</button>
+          <button class="control-button right" type="button" data-key="KeyD" aria-label="向右">D</button>
+        </div>
+        <button class="fire-button" id="fireButton" type="button">FIRE</button>
+      </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
