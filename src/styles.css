@@ -115,9 +115,49 @@ body,
   backdrop-filter: blur(12px);
 }
 
+.upgrade-panel button::after {
+  content: "點擊升級";
+  float: right;
+  color: #b7c9bd;
+  font-size: 11px;
+  font-weight: 700;
+}
+
 .upgrade-panel button.can-upgrade {
   border-color: rgb(214 255 102 / 62%);
   color: #d6ff66;
+}
+
+.upgrade-panel button.can-upgrade::after {
+  color: #d6ff66;
+}
+
+.upgrade-panel button:active {
+  transform: translateY(1px);
+}
+
+.upgrade-toast {
+  position: fixed;
+  left: 50%;
+  top: 88px;
+  padding: 10px 14px;
+  border: 1px solid rgb(214 255 102 / 52%);
+  border-radius: 8px;
+  background: rgb(8 18 14 / 88%);
+  color: #d6ff66;
+  font-weight: 900;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -8px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+  z-index: 8;
+}
+
+.upgrade-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
 }
 
 .boss-bar {

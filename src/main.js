@@ -11,6 +11,7 @@ const damageLevelEl = document.querySelector("#damageLevel");
 const speedLevelEl = document.querySelector("#speedLevel");
 const lifeLevelEl = document.querySelector("#lifeLevel");
 const upgradeButtons = document.querySelectorAll("[data-upgrade]");
+const upgradeToastEl = document.querySelector("#upgradeToast");
 const bossBarEl = document.querySelector("#bossBar");
 const bossNameEl = document.querySelector("#bossName");
 const bossHealthEl = document.querySelector("#bossHealth");
@@ -45,6 +46,7 @@ const projectiles = [];
 const ufos = [];
 const explosions = [];
 let audioContext;
+let upgradeToastTimer;
 
 const ufoTypes = {
   scout: { name: "Scout", color: 0x89f7ff, scale: 0.82, health: 1, speed: 9.5, score: 90, points: 1 },
@@ -98,11 +100,25 @@ const movementCodes = new Set([
   "ArrowDown",
   "ArrowRight",
   "Space",
+  "Digit1",
+  "Digit2",
+  "Digit3",
+  "Digit4",
 ]);
+const upgradeHotkeys = {
+  Digit1: "fireRate",
+  Digit2: "damage",
+  Digit3: "speed",
+  Digit4: "life",
+};
 
 document.addEventListener("keydown", (event) => {
   if (movementCodes.has(event.code)) event.preventDefault();
   unlockAudio();
+  if (upgradeHotkeys[event.code]) {
+    buyUpgrade(upgradeHotkeys[event.code]);
+    return;
+  }
   keys.add(event.code);
   if (!event.repeat) nudgeTank(event.code);
   if (event.code === "Space") fire();
@@ -120,7 +136,16 @@ canvas.addEventListener("pointerdown", (event) => {
 });
 startButton.addEventListener("click", startGame);
 for (const button of upgradeButtons) {
-  button.addEventListener("click", () => buyUpgrade(button.dataset.upgrade));
+  button.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    unlockAudio();
+    buyUpgrade(button.dataset.upgrade);
+  });
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  });
 }
 fireButton.addEventListener("pointerdown", (event) => {
   event.preventDefault();
@@ -635,7 +660,10 @@ function updatePositionHud() {
 }
 
 function buyUpgrade(type) {
-  if (!state.playing || state.upgradePoints <= 0 || !state.upgrades[type]) return;
+  if (!state.playing || state.upgradePoints <= 0 || !state.upgrades[type]) {
+    showUpgradeToast("需要升級點");
+    return;
+  }
 
   state.upgradePoints -= 1;
   state.upgrades[type] += 1;
@@ -647,7 +675,27 @@ function buyUpgrade(type) {
 
   playUpgradeSound();
   updateHud();
+  showUpgradeToast(`${getUpgradeName(type)} 升到 Lv.${state.upgrades[type]}`);
   canvas.focus();
+}
+
+function getUpgradeName(type) {
+  const names = {
+    fireRate: "射速",
+    damage: "傷害",
+    speed: "速度",
+    life: "生命",
+  };
+  return names[type] || "能力";
+}
+
+function showUpgradeToast(message) {
+  upgradeToastEl.textContent = message;
+  upgradeToastEl.classList.add("is-visible");
+  clearTimeout(upgradeToastTimer);
+  upgradeToastTimer = setTimeout(() => {
+    upgradeToastEl.classList.remove("is-visible");
+  }, 900);
 }
 
 function updateBossBar() {
